@@ -1,0 +1,117 @@
+<div class="h-screen flex items-center justify-center bg-black">
+  <form
+    class="bg-gradient-to-br from-pink-600 via-pink-500 to-pink-400 rounded-lg shadow-xl p-8 w-96"
+    [formGroup]="registerForm"
+    (ngSubmit)="register()"
+  >
+    <!-- Mostrar errores -->
+    <div *ngFor="let error of errors" class="bg-red-100 border border-red-400 text-red-600 px-4 py-3 rounded-md mb-4">
+      <div class="text-xs">{{ error.description }}</div>
+    </div>
+
+    <div class="mb-6 text-center">
+      <h1 class="text-4xl font-extrabold text-white mb-1">Register</h1>
+      <p class="text-pink-200">Create your account</p>
+    </div>
+
+    <mat-form-field appearance="fill" class="w-full mb-5">
+      <mat-label class="text-white">Email</mat-label>
+      <input
+        matInput
+        placeholder="Email"
+        formControlName="email"
+        class="w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-300 bg-black text-white placeholder-pink-300"
+      />
+      <mat-icon matPrefix class="text-pink-300">email</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full mb-5">
+      <mat-label class="text-white">Full Name</mat-label>
+      <input
+        matInput
+        placeholder="Full Name"
+        formControlName="fullName"
+        class="w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-300 bg-black text-white placeholder-pink-300"
+      />
+      <mat-icon matPrefix class="text-pink-300">person</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full mb-5">
+      <mat-label class="text-white">Roles</mat-label>
+      <mat-select
+        formControlName="roles"
+        multiple
+        class="bg-black text-white"
+      >
+        <mat-option *ngFor="let item of roles$ | async" [value]="item.name" class="text-black">
+          {{ item.name }}
+        </mat-option>
+      </mat-select>
+      <mat-icon matPrefix class="text-pink-300">groups</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full mb-5">
+      <mat-label class="text-white">Password</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        [type]="passwordHide ? 'password' : 'text'"
+        placeholder="Password"
+        class="w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-300 bg-black text-white placeholder-pink-300"
+      />
+      <mat-icon matPrefix class="text-pink-300">lock</mat-icon>
+      <mat-icon
+        (click)="passwordHide = !passwordHide"
+        matSuffix
+        class="cursor-pointer text-pink-300"
+        >{{ passwordHide ? 'visibility_off' : 'visibility' }}</mat-icon
+      >
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full mb-3">
+      <mat-label class="text-white">Confirm Password</mat-label>
+      <input
+        formControlName="confirmPassword"
+        matInput
+        [type]="confirmPasswordHide ? 'password' : 'text'"
+        placeholder="Confirm Password"
+        class="w-full px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-300 bg-black text-white placeholder-pink-300"
+      />
+      <mat-icon matPrefix class="text-pink-300">lock</mat-icon>
+      <mat-icon
+        (click)="confirmPasswordHide = !confirmPasswordHide"
+        matSuffix
+        class="cursor-pointer text-pink-300"
+        >{{ confirmPasswordHide ? 'visibility_off' : 'visibility' }}</mat-icon
+      >
+    </mat-form-field>
+
+    <span
+      class="text-red-600 text-sm block mb-4"
+      *ngIf="
+        registerForm.hasError('passwordMismatch') &&
+        registerForm.get('confirmPassword')?.dirty &&
+        registerForm.get('confirmPassword')?.touched
+      "
+    >
+      Passwords do not match
+    </span>
+
+    <button
+      type="submit"
+      [disabled]="!registerForm.valid"
+      class="w-full py-3 rounded-md bg-pink-700 hover:bg-pink-800 disabled:bg-pink-400 text-white font-bold transition-colors duration-300"
+    >
+      Register
+    </button>
+
+    <div class="mt-6 text-center text-pink-200">
+      <span>Already have an account? </span>
+      <a
+        class="text-pink-100 font-semibold hover:text-white cursor-pointer"
+        [routerLink]="['/login']"
+        >Login</a
+      >
+    </div>
+  </form>
+</div>
